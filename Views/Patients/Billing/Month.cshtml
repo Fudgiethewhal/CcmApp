@@ -1,0 +1,21 @@
+@model IEnumerable<BillingRow>
+@{
+  var monthStart = (DateTime)ViewBag.MonthStart;
+}
+
+<h2>Billing - @monthStart.ToString("yyyy-MM")</h2>
+
+<table>
+  <thead><tr><th>Patient</th><th>Total Minutes</th><th>Status</th><th>CPT</th></tr></thead>
+  <tbody>
+  @foreach (var r in Model)
+  {
+    <tr>
+      <td>@r.LastName, @r.FirstName</td>
+      <td>@r.TotalMinutes</td>
+      <td>@r.Status</td>
+      <td>@r.CptCode</td>
+    </tr>
+  }
+  </tbody>
+</table>

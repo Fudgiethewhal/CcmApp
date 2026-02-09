@@ -1,0 +1,54 @@
+@model Patient
+@{
+  var activities = (IEnumerable<CcmActivity>)ViewBag.Activities;
+  int monthMinutes = (int)ViewBag.MonthMinutes;
+}
+
+<h2>@Model.FirstName @Model.LastName</h2>
+<p><b>This month minutes:</b> @monthMinutes</p>
+
+<h3>Add CCM Activity</h3>
+<form method="post" asp-action="AddActivity">
+  <input type="hidden" name="patientId" value="@Model.PatientId" />
+  <div>
+    <label>Type</label>
+    <select name="activityType">
+      <option>Call</option>
+      <option>Text</option>
+      <option>Coordination</option>
+      <option>MedReview</option>
+      <option>Referral</option>
+      <option>Education</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <div>
+    <label>Date/Time (UTC)</label>
+    <input name="activityAt" type="datetime-local" />
+  </div>
+  <div>
+    <label>Minutes</label>
+    <input name="minutesSpent" type="number" min="0" max="480" />
+  </div>
+  <div>
+    <label>Notes</label>
+    <textarea name="notes" rows="4" cols="60"></textarea>
+  </div>
+  <button type="submit">Save</button>
+</form>
+
+<h3>This Month Activity Log</h3>
+<table>
+  <thead><tr><th>Date</th><th>Type</th><th>Minutes</th><th>Notes</th></tr></thead>
+  <tbody>
+  @foreach (var a in activities)
+  {
+    <tr>
+      <td>@a.ActivityAt</td>
+      <td>@a.ActivityType</td>
+      <td>@a.MinutesSpent</td>
+      <td>@a.Notes</td>
+    </tr>
+  }
+  </tbody>
+</table>

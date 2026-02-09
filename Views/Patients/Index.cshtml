@@ -1,0 +1,21 @@
+@model IEnumerable<Patient>
+<h2>Patients</h2>
+
+<form method="get">
+  <input name="q" placeholder="Search name/phone/Medicare ID" />
+  <button type="submit">Search</button>
+</form>
+
+<table>
+  <thead><tr><th>Name</th><th>Phone</th><th>Status</th></tr></thead>
+  <tbody>
+  @foreach (var p in Model)
+  {
+    <tr>
+      <td><a asp-action="Details" asp-route-id="@p.PatientId">@p.LastName, @p.FirstName</a></td>
+      <td>@p.Phone</td>
+      <td>@p.Status</td>
+    </tr>
+  }
+  </tbody>
+</table>
