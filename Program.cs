@@ -27,8 +27,13 @@ builder.Services.AddScoped<ActivityRepo>();
 builder.Services.AddScoped<BillingRepo>();
 
 var app = builder.Build();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
