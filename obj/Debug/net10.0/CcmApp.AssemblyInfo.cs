@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CcmApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eab463597cd8a1044314993fd87ffb0c3c4b9735")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+11a2523603fa7674e8e1c56ed006b2999a36c7ec")]
 [assembly: System.Reflection.AssemblyProductAttribute("CcmApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CcmApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
