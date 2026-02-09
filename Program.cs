@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.Data.SqlClient;
 using System.Data;
+using CcmApp.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

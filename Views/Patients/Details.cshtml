@@ -1,54 +1,233 @@
-@model Patient
+@model CcmApp.Models.PatientDetailsVM
+
 @{
-  var activities = (IEnumerable<CcmActivity>)ViewBag.Activities;
-  int monthMinutes = (int)ViewBag.MonthMinutes;
+    var p = Model.Patient;
 }
 
-<h2>@Model.FirstName @Model.LastName</h2>
-<p><b>This month minutes:</b> @monthMinutes</p>
+<h2>@p.FirstName @p.LastName</h2>
 
-<h3>Add CCM Activity</h3>
-<form method="post" asp-action="AddActivity">
-  <input type="hidden" name="patientId" value="@Model.PatientId" />
-  <div>
-    <label>Type</label>
-    <select name="activityType">
-      <option>Call</option>
-      <option>Text</option>
-      <option>Coordination</option>
-      <option>MedReview</option>
-      <option>Referral</option>
-      <option>Education</option>
-      <option>Other</option>
-    </select>
-  </div>
-  <div>
-    <label>Date/Time (UTC)</label>
-    <input name="activityAt" type="datetime-local" />
-  </div>
-  <div>
-    <label>Minutes</label>
-    <input name="minutesSpent" type="number" min="0" max="480" />
-  </div>
-  <div>
-    <label>Notes</label>
-    <textarea name="notes" rows="4" cols="60"></textarea>
-  </div>
-  <button type="submit">Save</button>
-</form>
+<div style="margin-bottom: 12px;">
+    <b>This month minutes:</b> @Model.MonthMinutes
+    @if (Model.MonthMinutes >= 20)
+    {
+        <span style="margin-left:10px; padding:2px 8px; border:1px solid #2d7; border-radius:12px;">Ready</span>
+    }
+    else
+    {
+        <span style="margin-left:10px; padding:2px 8px; border:1px solid #f90; border-radius:12px;">Not Met</span>
+    }
+</div>
 
-<h3>This Month Activity Log</h3>
-<table>
-  <thead><tr><th>Date</th><th>Type</th><th>Minutes</th><th>Notes</th></tr></thead>
-  <tbody>
-  @foreach (var a in activities)
-  {
-    <tr>
-      <td>@a.ActivityAt</td>
-      <td>@a.ActivityType</td>
-      <td>@a.MinutesSpent</td>
-      <td>@a.Notes</td>
-    </tr>
-  }
-  </tbody>
-</table>
+<!-- Tabs (Bootstrap tabs will work if your template includes Bootstrap; default MVC template does) -->
+<ul class="nav nav-tabs" id="patientTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary" type="button" role="tab">Summary</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="activities-tab" data-bs-toggle="tab" data-bs-target="#activities" type="button" role="tab">Activities</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="consent-tab" data-bs-toggle="tab" data-bs-target="#consent" type="button" role="tab">Consent</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="careplan-tab" data-bs-toggle="tab" data-bs-target="#careplan" type="button" role="tab">Care Plan</button>
+    </li>
+</ul>
+
+<div class="tab-content" style="padding-top: 12px;">
+    <!-- Summary -->
+    <div class="tab-pane fade show active" id="summary" role="tabpanel">
+        <div class="card">
+            <div class="card-body">
+                <div><b>DOB:</b> @(p.Dob?.ToString("yyyy-MM-dd") ?? "-")</div>
+                <div><b>Phone:</b> @(p.Phone ?? "-")</div>
+                <div><b>Medicare ID:</b> @(p.MedicareId ?? "-")</div>
+                <div><b>Status:</b> @p.Status</div>
+
+                <hr />
+
+                <div><b>Latest Consent:</b>
+                    @{
+                        var latest = Model.Consents.FirstOrDefault();
+                        if (latest is null)
+                        {
+                            <span>None</span>
+                        }
+                        else
+                        {
+                            <span>@latest.ConsentType on @latest.ConsentedAt</span>
+                        }
+                    }
+                </div>
+
+                <div><b>Care Plan:</b> @(Model.CarePlan is null ? "Not created" : "On file")</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activities -->
+    <div class="tab-pane fade" id="activities" role="tabpanel">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Add CCM Activity</h5>
+
+                <form method="post" asp-action="AddActivity">
+                    <input type="hidden" name="patientId" value="@p.PatientId" />
+
+                    <div class="row g-2">
+                        <div class="col-md-3">
+                            <label class="form-label">Type</label>
+                            <select class="form-select" name="activityType">
+                                <option>Call</option>
+                                <option>Text</option>
+                                <option>Coordination</option>
+                                <option>MedReview</option>
+                                <option>Referral</option>
+                                <option>Education</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Date/Time</label>
+                            <input class="form-control" name="activityAt" type="datetime-local" />
+                            <div class="form-text">Tip: your server stores times as entered; standardize later if needed.</div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label">Minutes</label>
+                            <input class="form-control" name="minutesSpent" type="number" min="0" max="480" />
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" name="notes" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-primary mt-3" type="submit">Save</button>
+                </form>
+            </div>
+        </div>
+
+        <h5>This month’s activity log</h5>
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Minutes</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var a in Model.Activities)
+            {
+                <tr>
+                    <td>@a.ActivityAt</td>
+                    <td>@a.ActivityType</td>
+                    <td>@a.MinutesSpent</td>
+                    <td>@a.Notes</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Consent -->
+    <div class="tab-pane fade" id="consent" role="tabpanel">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Add Consent</h5>
+
+                <form method="post" asp-action="AddConsent">
+                    <input type="hidden" name="patientId" value="@p.PatientId" />
+
+                    <div class="row g-2">
+                        <div class="col-md-3">
+                            <label class="form-label">Type</label>
+                            <select class="form-select" name="consentType">
+                                <option>Verbal</option>
+                                <option>Written</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Consented At</label>
+                            <input class="form-control" name="consentedAt" type="datetime-local" />
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" name="notes" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-primary mt-3" type="submit">Save Consent</button>
+                </form>
+            </div>
+        </div>
+
+        <h5>Consent history</h5>
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var c in Model.Consents)
+            {
+                <tr>
+                    <td>@c.ConsentedAt</td>
+                    <td>@c.ConsentType</td>
+                    <td>@c.Notes</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Care Plan -->
+    <div class="tab-pane fade" id="careplan" role="tabpanel">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Care Plan</h5>
+
+                <form method="post" asp-action="SaveCarePlan">
+                    <input type="hidden" name="patientId" value="@p.PatientId" />
+                    <input type="hidden" name="carePlanId" value="@(Model.CarePlan?.CarePlanId ?? 0)" />
+
+                    <div class="mb-2">
+                        <label class="form-label">Goals</label>
+                        <textarea class="form-control" name="goals" rows="3">@Model.CarePlan?.Goals</textarea>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Barriers</label>
+                        <textarea class="form-control" name="barriers" rows="3">@Model.CarePlan?.Barriers</textarea>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Interventions</label>
+                        <textarea class="form-control" name="interventions" rows="4">@Model.CarePlan?.Interventions</textarea>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Medications</label>
+                        <textarea class="form-control" name="medications" rows="4">@Model.CarePlan?.Medications</textarea>
+                    </div>
+
+                    <button class="btn btn-success" type="submit">Save Care Plan</button>
+
+                    @if (Model.CarePlan is not null)
+                    {
+                        <span class="ms-3 text-muted">Last updated: @Model.CarePlan.LastUpdatedAt</span>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
