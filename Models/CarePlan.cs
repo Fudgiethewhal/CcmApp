@@ -1,3 +1,7 @@
+using System;
+using CcmApp.Models;
+
+
 namespace CcmApp.Models;
 public record CarePlan(
   int CarePlanId, 

@@ -1,3 +1,6 @@
+using System;  
+using CcmApp.Models;    
+
 namespace CcmApp.Models;
 
 public class ErrorViewModel

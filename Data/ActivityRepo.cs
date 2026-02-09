@@ -1,5 +1,6 @@
 using Dapper;
 using System.Data;
+using CcmApp.Models;
 
 public class ActivityRepo
 {

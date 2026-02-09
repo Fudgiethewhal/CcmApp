@@ -1,6 +1,8 @@
 using Dapper;
 using System.Data;
+using CcmApp.Models;
 
+namespace CcmApp.Data;
 public class PatientRepo
 {
   private readonly IDbConnection _db;
@@ -36,4 +38,9 @@ public class PatientRepo
       UPDATE Patients SET FirstName=@FirstName, LastName=@LastName, Dob=@Dob, MedicareId=@MedicareId,
         Phone=@Phone, Address1=@Address1, City=@City, State=@State, Zip=@Zip, Status=@Status
       WHERE PatientId=@PatientId", p);
+      public Task Deactivate(int patientId) =>
+    _db.ExecuteAsync(
+      "UPDATE Patients SET Status='Inactive' WHERE PatientId=@patientId",
+      new { patientId }
+    );
 }

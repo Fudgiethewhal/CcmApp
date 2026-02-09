@@ -25,6 +25,52 @@ public class PatientsController : Controller
     public async Task<IActionResult> Index(string? q)
         => View(await _patients.Search(q));
 
+    [HttpGet]
+public IActionResult Create()
+{
+    return View(new PatientCreateVM());
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Create(PatientCreateVM vm)
+{
+    if (string.IsNullOrWhiteSpace(vm.FirstName))
+        ModelState.AddModelError(nameof(vm.FirstName), "First name is required.");
+    if (string.IsNullOrWhiteSpace(vm.LastName))
+        ModelState.AddModelError(nameof(vm.LastName), "Last name is required.");
+
+    if (!ModelState.IsValid)
+        return View(vm);
+
+    var patient = new Patient(
+        PatientId: 0,
+        FirstName: vm.FirstName.Trim(),
+        LastName: vm.LastName.Trim(),
+        Dob: vm.Dob,
+        MedicareId: string.IsNullOrWhiteSpace(vm.MedicareId) ? null : vm.MedicareId.Trim(),
+        Phone: string.IsNullOrWhiteSpace(vm.Phone) ? null : vm.Phone.Trim(),
+        Address1: string.IsNullOrWhiteSpace(vm.Address1) ? null : vm.Address1.Trim(),
+        City: string.IsNullOrWhiteSpace(vm.City) ? null : vm.City.Trim(),
+        State: string.IsNullOrWhiteSpace(vm.State) ? null : vm.State.Trim(),
+        Zip: string.IsNullOrWhiteSpace(vm.Zip) ? null : vm.Zip.Trim(),
+        Status: string.IsNullOrWhiteSpace(vm.Status) ? "Active" : vm.Status
+    );
+
+    var newId = await _patients.Create(patient);
+    return RedirectToAction(nameof(Details), new { id = newId });
+}
+
+// Optional: soft-deactivate a patient
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Deactivate(int patientId)
+{
+    await _patients.Deactivate(patientId);
+    return RedirectToAction(nameof(Index));
+}
+
+
     public async Task<IActionResult> Details(int id)
     {
         var patient = await _patients.Get(id);

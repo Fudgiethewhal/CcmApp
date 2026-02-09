@@ -1,6 +1,7 @@
 using Dapper;
 using System.Data;
 
+
 public record BillingRow(int PatientId, string FirstName, string LastName, int TotalMinutes, string Status, string CptCode);
 
 public class BillingRepo
