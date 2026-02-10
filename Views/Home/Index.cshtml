@@ -1,8 +1,92 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+  ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h2 class="saas-title mb-1">CCM Dashboard</h2>
+    <div class="saas-subtitle">Daily workflow, quick actions, and monthly progress.</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-saas" asp-controller="Patients" asp-action="Create">+ Add Patient</a>
+    <a class="btn btn-outline-secondary" asp-controller="Patients" asp-action="Index">Open Patients</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="saas-card">
+      <div class="saas-card-body kpi">
+        <div class="kpi-icon">P</div>
+        <div>
+          <div class="kpi-value">—</div>
+          <div class="kpi-label">Active Patients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="saas-card">
+      <div class="saas-card-body kpi">
+        <div class="kpi-icon">✓</div>
+        <div>
+          <div class="kpi-value">—</div>
+          <div class="kpi-label">Ready This Month (≥ 20 min)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="saas-card">
+      <div class="saas-card-body kpi">
+        <div class="kpi-icon">⏱</div>
+        <div>
+          <div class="kpi-value">—</div>
+          <div class="kpi-label">Minutes Logged Today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="saas-card">
+      <div class="saas-card-header">
+        <h5 class="saas-title mb-1">Quick Actions</h5>
+        <div class="saas-subtitle">Jump straight into the workflow.</div>
+      </div>
+      <div class="saas-card-body">
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-saas" asp-controller="Patients" asp-action="Index">Search Patients</a>
+          <a class="btn btn-outline-secondary" asp-controller="Billing" asp-action="Month">Billing Report</a>
+        </div>
+
+        <hr />
+
+        <div class="saas-subtitle">
+          Tip: Use the Patients page to log Activities, add Consent, and update Care Plans.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="saas-card">
+      <div class="saas-card-header">
+        <h5 class="saas-title mb-1">Today</h5>
+        <div class="saas-subtitle">What to focus on first.</div>
+      </div>
+      <div class="saas-card-body">
+        <ul class="mb-0">
+          <li>Contact patients who haven’t met minutes this month.</li>
+          <li>Confirm CCM consent is on file before billing.</li>
+          <li>Update care plans after new symptoms or referrals.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>

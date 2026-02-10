@@ -61,7 +61,6 @@ C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\scopedcss\bundle\CcmApp.styles.css
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\scopedcss\projectbundle\CcmApp.bundle.scp.css
-C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\compressed\jyrfgtlv2h-{0}-b9sayid5wm-b9sayid5wm.gz
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\compressed\82omcfdwzs-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\compressed\hsaujahdui-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\compressed\3h86lf72wc-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -136,3 +135,4 @@ C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\refint\CcmApp.dll
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\CcmApp.pdb
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\CcmApp.genruntimeconfig.cache
 C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\ref\CcmApp.dll
+C:\Users\bryse\Repos\CcmApp\obj\Debug\net10.0\compressed\jyrfgtlv2h-{0}-q1mtn0m9th-q1mtn0m9th.gz
