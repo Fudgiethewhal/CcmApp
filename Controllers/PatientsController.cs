@@ -71,29 +71,38 @@ public async Task<IActionResult> Deactivate(int patientId)
 }
 
 
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(int id, string? month)
+
+{
+    var patient = await _patients.Get(id);
+    if (patient is null) return NotFound();
+
+    // month format: yyyy-MM
+    DateTime monthStart;
+    if (!string.IsNullOrWhiteSpace(month) && DateTime.TryParse(month + "-01", out var parsed))
+        monthStart = new DateTime(parsed.Year, parsed.Month, 1);
+    else
+        monthStart = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1);
+
+    var monthEnd = monthStart.AddMonths(1);
+
+    var vm = new PatientDetailsVM
     {
-        var patient = await _patients.Get(id);
-        if (patient is null) return NotFound();
+        Patient = patient,
+        MonthMinutes = await _activities.MinutesForMonth(id, monthStart),
+        MonthStartIso = monthStart.ToString("yyyy-MM-01"),
+        MonthKey = monthStart.ToString("yyyy-MM"),
+        Activities = await _activities.ForPatient(id, monthStart, monthEnd),
+        Consents = await _consents.ForPatient(id),
+        CarePlan = await _carePlans.GetByPatient(id)
+    };
 
-        var monthStart = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1);
-        var monthEnd = monthStart.AddMonths(1);
+    return View(vm);
+}
 
-        var vm = new PatientDetailsVM
-        {
-            Patient = patient,
-            MonthMinutes = await _activities.MinutesForMonth(id, monthStart),
-            MonthStartIso = monthStart.ToString("yyyy-MM-01"),
-            Activities = await _activities.ForPatient(id, monthStart, monthEnd),
-            Consents = await _consents.ForPatient(id),
-            CarePlan = await _carePlans.GetByPatient(id)
-        };
-
-        return View(vm);
-    }
 
     [HttpPost]
-    public async Task<IActionResult> AddActivity(int patientId, string activityType, DateTime activityAt, int minutesSpent, string notes)
+    public async Task<IActionResult> AddActivity(int patientId, string activityType, DateTime activityAt, int minutesSpent, string notes, string? month)
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -107,11 +116,13 @@ public async Task<IActionResult> Deactivate(int patientId)
             Notes: notes
         ));
 
-        return RedirectToAction(nameof(Details), new { id = patientId });
+        return RedirectToAction(nameof(Details), new { id = patientId, month });
+
     }
 
     [HttpPost]
-    public async Task<IActionResult> AddConsent(int patientId, string consentType, DateTime consentedAt, string? notes)
+    public async Task<IActionResult> AddConsent(int patientId, string consentType, DateTime consentedAt, string? notes, string? month)
+
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -124,11 +135,12 @@ public async Task<IActionResult> Deactivate(int patientId)
             CreatedByUserId: userId
         ));
 
-        return RedirectToAction(nameof(Details), new { id = patientId });
+        return RedirectToAction(nameof(Details), new { id = patientId, month });
     }
 
     [HttpPost]
-    public async Task<IActionResult> SaveCarePlan(int patientId, int? carePlanId, string? goals, string? barriers, string? interventions, string? medications)
+    public async Task<IActionResult> SaveCarePlan(int patientId, int? carePlanId, string? goals, string? barriers, string? interventions, string? medications, string? month)
+
     {
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -141,6 +153,7 @@ public async Task<IActionResult> Deactivate(int patientId)
             await _carePlans.Update(carePlanId.Value, patientId, goals, barriers, interventions, medications, userId);
         }
 
-        return RedirectToAction(nameof(Details), new { id = patientId });
+        return RedirectToAction(nameof(Details), new { id = patientId, month });
+
     }
 }
